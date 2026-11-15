@@ -520,7 +520,7 @@ wheels = [
 
 [[package]]
 name = "complydoc"
-version = "0.7.10"
+version = "0.7.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lxml" },
@@ -539,9 +539,9 @@ dependencies = [
     { name = "tiktoken" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/0a/f8716090a299babc30773c8478d63e21b891936b5c254d9ff48b76c90441/complydoc-0.7.10.tar.gz", hash = "sha256:3e992ca35f39639cf7f2d5a71deb6d853b6d60e3434e67459ef78f33769d1efe", size = 6540283, upload-time = "2026-11-10T11:50:21.858Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/89/7b5605722bcf6e2bc18b751f90e492d0d7ddf19e0b6175f9c6ce746bcda2/complydoc-0.7.12.tar.gz", hash = "sha256:a9e5e481da974f1beb09d90deae0916cb71abdefaf9a9282d81b1349030ea65f", size = 6624613, upload-time = "2026-11-15T17:54:09.602Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/4f/5752d0a9590ba0a8efca7aba4617718c101029d7b78d0f4cc0498dce6b80/complydoc-0.7.10-py3-none-any.whl", hash = "sha256:c393a65a08f16d61ab0764c3744e912c4c57d005c1e3c7ecbc86518614b49354", size = 4165800, upload-time = "2026-11-10T11:50:19.836Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/a7/596d56cc5be04adc61eb14db16671b169dfe6b9fed72f07a58c2fef57557/complydoc-0.7.12-py3-none-any.whl", hash = "sha256:1c920c01fa21c53d9c03cfa584c461114616778cee65eafb0bd167de7735f534", size = 4166961, upload-time = "2026-11-15T17:54:07.809Z" },
 ]
 
 [package.optional-dependencies]
@@ -568,7 +568,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "complydoc", extras = ["notebook"], specifier = ">=0.7.10" },
+    { name = "complydoc", extras = ["notebook"], specifier = ">=0.7.12" },
     { name = "docling", specifier = ">=2.131.0" },
     { name = "langchain-community", specifier = ">=0.3" },
     { name = "langchain-docling", specifier = ">=3.0.0" },

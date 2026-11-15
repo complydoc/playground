@@ -13,6 +13,10 @@ for match in cd.scan_text(text).matches:
 
 print(cd.mask_text(text).text)
 
+# An IBAN a narrow column broke over two lines is one account, masked on both.
+wrapped = "IBAN DE89 3704 0044\n0532 0130 00"
+print(cd.mask_text(wrapped).text)
+
 for finding in cd.find_hidden(text):
     print(finding.visibility, finding.instruction, finding.severity)
 
