@@ -1,12 +1,9 @@
 {
   "aggregate": {
-    "analyse_seconds": 0.116,
+    "analyse_seconds": 0.126,
     "annual_text_usd": null,
     "annual_vision_usd": null,
-    "categories_not_scanned": {
-      "organisation_name": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets",
-      "person_name": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-    },
+    "categories_not_scanned": {},
     "content_findings_high": 1,
     "content_findings_total": 2,
     "content_matrix": {
@@ -22,13 +19,13 @@
     "documents_skipped": 0,
     "documents_visibility_unchecked": 0,
     "documents_with_content_findings": 2,
-    "documents_with_sensitive_data": 6,
+    "documents_with_sensitive_data": 7,
     "formats": {
       "docx": 1,
       "email": 1,
       "pdf": 6
     },
-    "hours_per_1000_documents": 0.19,
+    "hours_per_1000_documents": 0.53,
     "ignored_total": 0,
     "mean_readiness_score": 86.6,
     "monthly_text_usd": null,
@@ -39,19 +36,19 @@
     "pages_total": 35,
     "pages_unreadable": 3,
     "projected_seconds": {
-      "100": 67.5,
-      "1000": 674.8,
-      "10000": 6747.5,
-      "100000": 67475.0
+      "100": 189.8,
+      "1000": 1897.9,
+      "10000": 18978.8,
+      "100000": 189787.5
     },
-    "read_seconds": 1.969,
+    "read_seconds": 2.063,
     "readiness_bands": {
       "needs work": 1,
       "ready": 7
     },
-    "scan_seconds": 3.311,
-    "seconds_per_document": 0.675,
-    "seconds_per_page": 0.154,
+    "scan_seconds": 12.992,
+    "seconds_per_document": 1.898,
+    "seconds_per_page": 0.434,
     "sensitive_by_category": {
       "bank_account_number": 2,
       "card_number": 2,
@@ -59,6 +56,8 @@
       "email_address": 15,
       "iban": 6,
       "ni_number": 5,
+      "organisation_name": 21,
+      "person_name": 22,
       "phone_number": 11,
       "sort_code": 2,
       "street_address": 1,
@@ -66,9 +65,10 @@
     },
     "sensitive_by_severity": {
       "high": 20,
-      "medium": 29
+      "low": 21,
+      "medium": 51
     },
-    "sensitive_total": 49,
+    "sensitive_total": 92,
     "signal_distribution": {
       "acroform_fields": {
         "error": 0,
@@ -232,7 +232,7 @@
         "poor": 0
       }
     },
-    "total_seconds": 5.398,
+    "total_seconds": 15.183,
     "total_text_path_usd": 0.0018401000000000001,
     "total_vision_path_usd": 0.003723
   },
@@ -1756,7 +1756,7 @@
           "mean_coverage_pct": 30.14,
           "reads_tables": true,
           "reordered": false,
-          "seconds": 0.324,
+          "seconds": 0.3286,
           "similarity": 1.0
         }
       ],
@@ -2448,19 +2448,13 @@
         ]
       },
       "sensitive": {
-        "matches": [],
-        "models_used": {},
-        "pages_scanned": 8,
-        "path": "/Users/duarte/Documents/Development/playground/documents/company/annual-report-2025.pdf",
-        "reveal_blocked_categories": [],
-        "reveal_used": false,
-        "silent": [
+        "matches": [
           {
             "category": "organisation_name",
             "column": 0,
-            "confidence": 1.0,
+            "confidence": 0.9903329610824585,
             "context_term": null,
-            "evidence": "pattern",
+            "evidence": "model",
             "fingerprint": "id-e5927d3c6db8cf08",
             "label": "Organisation name",
             "length": 21,
@@ -2474,9 +2468,9 @@
           {
             "category": "person_name",
             "column": 10,
-            "confidence": 1.0,
-            "context_term": "signed",
-            "evidence": "corroborated",
+            "confidence": 0.9998220801353455,
+            "context_term": null,
+            "evidence": "model",
             "fingerprint": "id-51841514ac06a9aa",
             "label": "Person name",
             "length": 16,
@@ -2488,28 +2482,26 @@
             "validators_passed": []
           }
         ],
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
+        "pages_scanned": 8,
+        "path": "/Users/duarte/Documents/Development/playground/documents/company/annual-report-2025.pdf",
+        "reveal_blocked_categories": [],
+        "reveal_used": false,
+        "silent": [],
         "unreadable_pages": [],
-        "unscanned_categories": [
-          {
-            "category": "person_name",
-            "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          },
-          {
-            "category": "organisation_name",
-            "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          }
-        ]
+        "unscanned_categories": []
       },
       "sha256": "6911df5d52683c1388947080657a022016a1f02c8fdd9f51cb690d2e8fc8efa2",
       "timing": {
         "analyse_seconds": 0.033,
-        "read_seconds": 0.665,
-        "scan_seconds": 0.883,
-        "seconds_per_page": 0.198,
-        "started_at": 1794765891.477,
-        "total_seconds": 1.582
+        "read_seconds": 0.71,
+        "scan_seconds": 3.773,
+        "seconds_per_page": 0.565,
+        "started_at": 1794766280.903,
+        "total_seconds": 4.516
       },
       "verification": null,
       "visibility_checked": true,
@@ -2988,6 +2980,22 @@
       "sensitive": {
         "matches": [
           {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.9697926044464111,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-35af01c177e550e7",
+            "label": "Person name",
+            "length": 11,
+            "line": 1,
+            "masked": "•••••• Hart",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 31,
             "confidence": 1.0,
@@ -3020,36 +3028,44 @@
             "validators_passed": [
               "uk_phone"
             ]
+          },
+          {
+            "category": "organisation_name",
+            "column": 0,
+            "confidence": 0.9928187727928162,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-19e6f368f907da5c",
+            "label": "Organisation name",
+            "length": 19,
+            "line": 5,
+            "masked": "••••••••• •••••ance",
+            "page": 1,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
           }
         ],
-        "models_used": {},
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
         "pages_scanned": 1,
         "path": "/Users/duarte/Documents/Development/playground/documents/company/candidate-cv.docx",
         "reveal_blocked_categories": [],
         "reveal_used": false,
         "silent": [],
         "unreadable_pages": [],
-        "unscanned_categories": [
-          {
-            "category": "person_name",
-            "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          },
-          {
-            "category": "organisation_name",
-            "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          }
-        ]
+        "unscanned_categories": []
       },
       "sha256": "88f8a22d9dcf6b801ab5642aa3c290eb771244826a5223330995b9545bca9c65",
       "timing": {
-        "analyse_seconds": 0.004,
-        "read_seconds": 0.105,
-        "scan_seconds": 1.118,
-        "seconds_per_page": 1.227,
-        "started_at": 1794765891.507,
-        "total_seconds": 1.227
+        "analyse_seconds": 0.007,
+        "read_seconds": 0.117,
+        "scan_seconds": 4.042,
+        "seconds_per_page": 4.167,
+        "started_at": 1794766280.904,
+        "total_seconds": 4.167
       },
       "verification": null,
       "visibility_checked": true,
@@ -3209,7 +3225,7 @@
           "mean_coverage_pct": 27.14,
           "reads_tables": true,
           "reordered": false,
-          "seconds": 0.2745,
+          "seconds": 0.2809,
           "similarity": 1.0
         }
       ],
@@ -3879,6 +3895,22 @@
       "sensitive": {
         "matches": [
           {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.9798586368560791,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-e38be19c28959d2e",
+            "label": "Person name",
+            "length": 8,
+            "line": 4,
+            "masked": "•••e Doe",
+            "page": 6,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 21,
             "confidence": 1.0,
@@ -3929,6 +3961,22 @@
             "validators_passed": [
               "ni_prefix"
             ]
+          },
+          {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.9700509309768677,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-f362acd72093a315",
+            "label": "Person name",
+            "length": 13,
+            "line": 5,
+            "masked": "•••••• ••afor",
+            "page": 6,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           },
           {
             "category": "email_address",
@@ -3983,6 +4031,22 @@
             ]
           },
           {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.984742283821106,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-c4102bfe99204f7e",
+            "label": "Person name",
+            "length": 12,
+            "line": 6,
+            "masked": "•••••• •ewis",
+            "page": 6,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 22,
             "confidence": 1.0,
@@ -4035,6 +4099,22 @@
             ]
           },
           {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.9155170321464539,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-ae516cf0fbc723fa",
+            "label": "Person name",
+            "length": 11,
+            "line": 7,
+            "masked": "••••• •owak",
+            "page": 6,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 28,
             "confidence": 1.0,
@@ -4085,6 +4165,22 @@
             "validators_passed": [
               "ni_prefix"
             ]
+          },
+          {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.9899632334709167,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-92ebcf69b69878c9",
+            "label": "Person name",
+            "length": 10,
+            "line": 8,
+            "masked": "••••• Khan",
+            "page": 6,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           },
           {
             "category": "email_address",
@@ -4155,34 +4251,26 @@
             "validators_passed": []
           }
         ],
-        "models_used": {},
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
         "pages_scanned": 6,
         "path": "/Users/duarte/Documents/Development/playground/documents/company/employee-handbook.pdf",
         "reveal_blocked_categories": [],
         "reveal_used": false,
         "silent": [],
         "unreadable_pages": [],
-        "unscanned_categories": [
-          {
-            "category": "person_name",
-            "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          },
-          {
-            "category": "organisation_name",
-            "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          }
-        ]
+        "unscanned_categories": []
       },
       "sha256": "3153e66cd7a6fd813457f450d3eec04784ffa93e76b664f9a8defdee9e5ebf50",
       "timing": {
-        "analyse_seconds": 0.03,
-        "read_seconds": 0.513,
-        "scan_seconds": 0.932,
-        "seconds_per_page": 0.246,
-        "started_at": 1794765891.507,
-        "total_seconds": 1.475
+        "analyse_seconds": 0.029,
+        "read_seconds": 0.563,
+        "scan_seconds": 3.345,
+        "seconds_per_page": 0.656,
+        "started_at": 1794766280.906,
+        "total_seconds": 3.937
       },
       "verification": null,
       "visibility_checked": true,
@@ -4386,7 +4474,7 @@
           "mean_coverage_pct": 25.24,
           "reads_tables": true,
           "reordered": false,
-          "seconds": 0.2799,
+          "seconds": 0.2649,
           "similarity": 1.0
         }
       ],
@@ -5099,6 +5187,54 @@
       "sensitive": {
         "matches": [
           {
+            "category": "organisation_name",
+            "column": 8,
+            "confidence": 0.9953498244285583,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-feb7d805e54fb6d1",
+            "label": "Organisation name",
+            "length": 24,
+            "line": 3,
+            "masked": "••••••••• •••••••••s Ltd",
+            "page": 1,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 37,
+            "confidence": 0.9949979782104492,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-e5927d3c6db8cf08",
+            "label": "Organisation name",
+            "length": 21,
+            "line": 3,
+            "masked": "••••••• ••••••••s Ltd",
+            "page": 1,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 47,
+            "confidence": 0.995223343372345,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-feb7d805e54fb6d1",
+            "label": "Organisation name",
+            "length": 24,
+            "line": 4,
+            "masked": "••••••••• •••••••••s Ltd",
+            "page": 1,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
             "category": "street_address",
             "column": 74,
             "confidence": 1.0,
@@ -5133,6 +5269,22 @@
             ]
           },
           {
+            "category": "organisation_name",
+            "column": 36,
+            "confidence": 0.9875661730766296,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-e5927d3c6db8cf08",
+            "label": "Organisation name",
+            "length": 21,
+            "line": 6,
+            "masked": "••••••• ••••••••s Ltd",
+            "page": 1,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
             "category": "uk_postcode",
             "column": 20,
             "confidence": 1.0,
@@ -5149,6 +5301,22 @@
             "validators_passed": [
               "uk_postcode"
             ]
+          },
+          {
+            "category": "person_name",
+            "column": 14,
+            "confidence": 0.9706918597221375,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-9e66ed4e9c19fc9a",
+            "label": "Person name",
+            "length": 11,
+            "line": 10,
+            "masked": "••••• •aman",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           },
           {
             "category": "email_address",
@@ -5185,6 +5353,22 @@
             ]
           },
           {
+            "category": "person_name",
+            "column": 14,
+            "confidence": 0.9892978072166443,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-b3c059116618c949",
+            "label": "Person name",
+            "length": 12,
+            "line": 11,
+            "masked": "•••••• •rant",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 27,
             "confidence": 1.0,
@@ -5219,6 +5403,22 @@
             ]
           },
           {
+            "category": "person_name",
+            "column": 8,
+            "confidence": 0.9083594083786011,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-0429f534b57543ce",
+            "label": "Person name",
+            "length": 13,
+            "line": 12,
+            "masked": "••••• •••yemi",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 22,
             "confidence": 1.0,
@@ -5251,6 +5451,22 @@
             "validators_passed": [
               "uk_phone"
             ]
+          },
+          {
+            "category": "organisation_name",
+            "column": 10,
+            "confidence": 0.9832965135574341,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-d6505c4734743696",
+            "label": "Organisation name",
+            "length": 17,
+            "line": 36,
+            "masked": "•••••••• •••k plc",
+            "page": 3,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
           },
           {
             "category": "sort_code",
@@ -5303,101 +5519,60 @@
             "validators_passed": [
               "iban_mod97"
             ]
+          },
+          {
+            "category": "person_name",
+            "column": 27,
+            "confidence": 0.9954137206077576,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-9e66ed4e9c19fc9a",
+            "label": "Person name",
+            "length": 11,
+            "line": 9,
+            "masked": "••••• •aman",
+            "page": 8,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "person_name",
+            "column": 27,
+            "confidence": 0.9997221231460571,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-b3c059116618c949",
+            "label": "Person name",
+            "length": 12,
+            "line": 10,
+            "masked": "•••••• •rant",
+            "page": 8,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           }
         ],
-        "models_used": {},
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
         "pages_scanned": 8,
         "path": "/Users/duarte/Documents/Development/playground/documents/company/master-services-agreement.pdf",
         "reveal_blocked_categories": [],
         "reveal_used": false,
-        "silent": [
-          {
-            "category": "organisation_name",
-            "column": 0,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-5879a87cccca7b26",
-            "label": "Organisation name",
-            "length": 32,
-            "line": 3,
-            "masked": "••••••• ••••••••• •••••••••s Ltd",
-            "page": 1,
-            "revealed": null,
-            "severity": "low",
-            "validators_passed": []
-          },
-          {
-            "category": "organisation_name",
-            "column": 37,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-e5927d3c6db8cf08",
-            "label": "Organisation name",
-            "length": 21,
-            "line": 3,
-            "masked": "••••••• ••••••••s Ltd",
-            "page": 1,
-            "revealed": null,
-            "severity": "low",
-            "validators_passed": []
-          },
-          {
-            "category": "organisation_name",
-            "column": 47,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-feb7d805e54fb6d1",
-            "label": "Organisation name",
-            "length": 24,
-            "line": 4,
-            "masked": "••••••••• •••••••••s Ltd",
-            "page": 1,
-            "revealed": null,
-            "severity": "low",
-            "validators_passed": []
-          },
-          {
-            "category": "organisation_name",
-            "column": 36,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-e5927d3c6db8cf08",
-            "label": "Organisation name",
-            "length": 21,
-            "line": 6,
-            "masked": "••••••• ••••••••s Ltd",
-            "page": 1,
-            "revealed": null,
-            "severity": "low",
-            "validators_passed": []
-          }
-        ],
+        "silent": [],
         "unreadable_pages": [],
-        "unscanned_categories": [
-          {
-            "category": "person_name",
-            "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          },
-          {
-            "category": "organisation_name",
-            "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          }
-        ]
+        "unscanned_categories": []
       },
       "sha256": "8186812a462e216e9789ac8f2a99bdc60dea2ab1e123e4f80d971b2627d917cf",
       "timing": {
-        "analyse_seconds": 0.025,
-        "read_seconds": 0.504,
-        "scan_seconds": 0.275,
-        "seconds_per_page": 0.101,
-        "started_at": 1794765892.736,
-        "total_seconds": 0.804
+        "analyse_seconds": 0.028,
+        "read_seconds": 0.461,
+        "scan_seconds": 0.714,
+        "seconds_per_page": 0.15,
+        "started_at": 1794766284.926,
+        "total_seconds": 1.204
       },
       "verification": null,
       "visibility_checked": true,
@@ -5554,7 +5729,7 @@
           "mean_coverage_pct": 9.46,
           "reads_tables": true,
           "reordered": false,
-          "seconds": 0.0699,
+          "seconds": 0.0701,
           "similarity": 1.0
         }
       ],
@@ -6221,6 +6396,54 @@
       "sensitive": {
         "matches": [
           {
+            "category": "organisation_name",
+            "column": 12,
+            "confidence": 0.9941391944885254,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-e5927d3c6db8cf08",
+            "label": "Organisation name",
+            "length": 21,
+            "line": 3,
+            "masked": "••••••• ••••••••s Ltd",
+            "page": 1,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "person_name",
+            "column": 48,
+            "confidence": 0.9991470575332642,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-b3c059116618c949",
+            "label": "Person name",
+            "length": 12,
+            "line": 3,
+            "masked": "•••••• •rant",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 14,
+            "confidence": 0.9933514595031738,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-e5927d3c6db8cf08",
+            "label": "Organisation name",
+            "length": 21,
+            "line": 3,
+            "masked": "••••••• ••••••••s Ltd",
+            "page": 5,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
             "category": "sort_code",
             "column": 48,
             "confidence": 1.0,
@@ -6293,6 +6516,22 @@
             ]
           },
           {
+            "category": "person_name",
+            "column": 26,
+            "confidence": 0.9971145391464233,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-0429f534b57543ce",
+            "label": "Person name",
+            "length": 13,
+            "line": 5,
+            "masked": "••••• •••yemi",
+            "page": 5,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "phone_number",
             "column": 51,
             "confidence": 1.0,
@@ -6311,51 +6550,26 @@
             ]
           }
         ],
-        "models_used": {},
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
         "pages_scanned": 5,
         "path": "/Users/duarte/Documents/Development/playground/documents/company/vendor-due-diligence.pdf",
         "reveal_blocked_categories": [],
         "reveal_used": false,
-        "silent": [
-          {
-            "category": "organisation_name",
-            "column": 12,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-e5927d3c6db8cf08",
-            "label": "Organisation name",
-            "length": 21,
-            "line": 3,
-            "masked": "••••••• ••••••••s Ltd",
-            "page": 1,
-            "revealed": null,
-            "severity": "low",
-            "validators_passed": []
-          }
-        ],
+        "silent": [],
         "unreadable_pages": [],
-        "unscanned_categories": [
-          {
-            "category": "person_name",
-            "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          },
-          {
-            "category": "organisation_name",
-            "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          }
-        ]
+        "unscanned_categories": []
       },
       "sha256": "e15a2151125e6ebf56b86b9d0193ce55dc832c0d614f96218248982be70174ae",
       "timing": {
-        "analyse_seconds": 0.007,
-        "read_seconds": 0.107,
-        "scan_seconds": 0.075,
-        "seconds_per_page": 0.038,
-        "started_at": 1794765893.04,
-        "total_seconds": 0.189
+        "analyse_seconds": 0.009,
+        "read_seconds": 0.135,
+        "scan_seconds": 0.645,
+        "seconds_per_page": 0.158,
+        "started_at": 1794766285.074,
+        "total_seconds": 0.789
       },
       "verification": null,
       "visibility_checked": true,
@@ -6449,7 +6663,7 @@
           "mean_coverage_pct": 6.36,
           "reads_tables": true,
           "reordered": false,
-          "seconds": 0.0258,
+          "seconds": 0.0265,
           "similarity": 1.0
         }
       ],
@@ -7104,169 +7318,6 @@
       "sensitive": {
         "matches": [
           {
-            "category": "email_address",
-            "column": 0,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-ed2bf1472baa8680",
-            "label": "Email address",
-            "length": 21,
-            "line": 5,
-            "masked": "•.•••••••@••••••el.de",
-            "page": 1,
-            "revealed": null,
-            "severity": "medium",
-            "validators_passed": []
-          },
-          {
-            "category": "de_steuer_id",
-            "column": 34,
-            "confidence": 0.8,
-            "context_term": "steuer",
-            "evidence": "confirmed",
-            "fingerprint": "id-a401c54dd2abf781",
-            "label": "German tax identification number",
-            "length": 11,
-            "line": 5,
-            "masked": "•••••••1809",
-            "page": 1,
-            "revealed": null,
-            "severity": "high",
-            "validators_passed": [
-              "de_steuer_id"
-            ]
-          },
-          {
-            "category": "iban",
-            "column": 74,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "confirmed",
-            "fingerprint": "id-f73d75cef3ac01ed",
-            "label": "IBAN",
-            "length": 28,
-            "line": 10,
-            "masked": "•••• •••• ••••  •••• ••30 00",
-            "page": 1,
-            "revealed": null,
-            "severity": "high",
-            "validators_passed": [
-              "iban_mod97"
-            ]
-          },
-          {
-            "category": "email_address",
-            "column": 0,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-ed2bf1472baa8680",
-            "label": "Email address",
-            "length": 21,
-            "line": 5,
-            "masked": "•.•••••••@••••••el.de",
-            "page": 2,
-            "revealed": null,
-            "severity": "medium",
-            "validators_passed": []
-          },
-          {
-            "category": "de_steuer_id",
-            "column": 34,
-            "confidence": 0.8,
-            "context_term": "steuer",
-            "evidence": "confirmed",
-            "fingerprint": "id-a401c54dd2abf781",
-            "label": "German tax identification number",
-            "length": 11,
-            "line": 5,
-            "masked": "•••••••1809",
-            "page": 2,
-            "revealed": null,
-            "severity": "high",
-            "validators_passed": [
-              "de_steuer_id"
-            ]
-          },
-          {
-            "category": "iban",
-            "column": 74,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "confirmed",
-            "fingerprint": "id-f73d75cef3ac01ed",
-            "label": "IBAN",
-            "length": 28,
-            "line": 10,
-            "masked": "•••• •••• ••••  •••• ••30 00",
-            "page": 2,
-            "revealed": null,
-            "severity": "high",
-            "validators_passed": [
-              "iban_mod97"
-            ]
-          },
-          {
-            "category": "email_address",
-            "column": 0,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "pattern",
-            "fingerprint": "id-ed2bf1472baa8680",
-            "label": "Email address",
-            "length": 21,
-            "line": 5,
-            "masked": "•.•••••••@••••••el.de",
-            "page": 3,
-            "revealed": null,
-            "severity": "medium",
-            "validators_passed": []
-          },
-          {
-            "category": "de_steuer_id",
-            "column": 34,
-            "confidence": 0.8,
-            "context_term": "steuer",
-            "evidence": "confirmed",
-            "fingerprint": "id-a401c54dd2abf781",
-            "label": "German tax identification number",
-            "length": 11,
-            "line": 5,
-            "masked": "•••••••1809",
-            "page": 3,
-            "revealed": null,
-            "severity": "high",
-            "validators_passed": [
-              "de_steuer_id"
-            ]
-          },
-          {
-            "category": "iban",
-            "column": 74,
-            "confidence": 1.0,
-            "context_term": null,
-            "evidence": "confirmed",
-            "fingerprint": "id-f73d75cef3ac01ed",
-            "label": "IBAN",
-            "length": 28,
-            "line": 10,
-            "masked": "•••• •••• ••••  •••• ••30 00",
-            "page": 3,
-            "revealed": null,
-            "severity": "high",
-            "validators_passed": [
-              "iban_mod97"
-            ]
-          }
-        ],
-        "models_used": {},
-        "pages_scanned": 3,
-        "path": "/Users/duarte/Documents/Development/playground/documents/invoices/rechnungen-2026-de.pdf",
-        "reveal_blocked_categories": [],
-        "reveal_used": false,
-        "silent": [
-          {
             "category": "organisation_name",
             "column": 0,
             "confidence": 1.0,
@@ -7285,9 +7336,9 @@
           {
             "category": "organisation_name",
             "column": 7,
-            "confidence": 1.0,
+            "confidence": 0.9987068176269531,
             "context_term": null,
-            "evidence": "pattern",
+            "evidence": "model",
             "fingerprint": "id-8695cf921a661ab1",
             "label": "Organisation name",
             "length": 20,
@@ -7299,11 +7350,79 @@
             "validators_passed": []
           },
           {
-            "category": "organisation_name",
-            "column": 33,
+            "category": "person_name",
+            "column": 55,
+            "confidence": 0.9969735145568848,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-4d768a73aa753020",
+            "label": "Person name",
+            "length": 14,
+            "line": 4,
+            "masked": "•••••• •••midt",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "email_address",
+            "column": 0,
             "confidence": 1.0,
             "context_term": null,
             "evidence": "pattern",
+            "fingerprint": "id-ed2bf1472baa8680",
+            "label": "Email address",
+            "length": 21,
+            "line": 5,
+            "masked": "•.•••••••@••••••el.de",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "de_steuer_id",
+            "column": 34,
+            "confidence": 0.8,
+            "context_term": "steuer",
+            "evidence": "confirmed",
+            "fingerprint": "id-a401c54dd2abf781",
+            "label": "German tax identification number",
+            "length": 11,
+            "line": 5,
+            "masked": "•••••••1809",
+            "page": 1,
+            "revealed": null,
+            "severity": "high",
+            "validators_passed": [
+              "de_steuer_id"
+            ]
+          },
+          {
+            "category": "iban",
+            "column": 74,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "confirmed",
+            "fingerprint": "id-f73d75cef3ac01ed",
+            "label": "IBAN",
+            "length": 28,
+            "line": 10,
+            "masked": "•••• •••• ••••  •••• ••30 00",
+            "page": 1,
+            "revealed": null,
+            "severity": "high",
+            "validators_passed": [
+              "iban_mod97"
+            ]
+          },
+          {
+            "category": "organisation_name",
+            "column": 33,
+            "confidence": 0.9990449547767639,
+            "context_term": null,
+            "evidence": "model",
             "fingerprint": "id-9dab42ef84747d4b",
             "label": "Organisation name",
             "length": 24,
@@ -7317,9 +7436,9 @@
           {
             "category": "organisation_name",
             "column": 66,
-            "confidence": 1.0,
+            "confidence": 0.9989628791809082,
             "context_term": null,
-            "evidence": "pattern",
+            "evidence": "model",
             "fingerprint": "id-8695cf921a661ab1",
             "label": "Organisation name",
             "length": 20,
@@ -7329,30 +7448,340 @@
             "revealed": null,
             "severity": "low",
             "validators_passed": []
-          }
-        ],
-        "unreadable_pages": [],
-        "unscanned_categories": [
+          },
           {
             "category": "person_name",
+            "column": 58,
+            "confidence": 0.9962763786315918,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-c169c200dacd503f",
             "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
+            "length": 11,
+            "line": 13,
+            "masked": "•••• ••cker",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           },
           {
             "category": "organisation_name",
+            "column": 0,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "pattern",
+            "fingerprint": "id-9dab42ef84747d4b",
             "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
+            "length": 24,
+            "line": 2,
+            "masked": "•••••• •••••••••••• GMBH",
+            "page": 2,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 7,
+            "confidence": 0.9986917972564697,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-8695cf921a661ab1",
+            "label": "Organisation name",
+            "length": 20,
+            "line": 4,
+            "masked": "•••••••• ••••••ik AG",
+            "page": 2,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "person_name",
+            "column": 55,
+            "confidence": 0.9971790909767151,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-4d768a73aa753020",
+            "label": "Person name",
+            "length": 14,
+            "line": 4,
+            "masked": "•••••• •••midt",
+            "page": 2,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "email_address",
+            "column": 0,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "pattern",
+            "fingerprint": "id-ed2bf1472baa8680",
+            "label": "Email address",
+            "length": 21,
+            "line": 5,
+            "masked": "•.•••••••@••••••el.de",
+            "page": 2,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "de_steuer_id",
+            "column": 34,
+            "confidence": 0.8,
+            "context_term": "steuer",
+            "evidence": "confirmed",
+            "fingerprint": "id-a401c54dd2abf781",
+            "label": "German tax identification number",
+            "length": 11,
+            "line": 5,
+            "masked": "•••••••1809",
+            "page": 2,
+            "revealed": null,
+            "severity": "high",
+            "validators_passed": [
+              "de_steuer_id"
+            ]
+          },
+          {
+            "category": "iban",
+            "column": 74,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "confirmed",
+            "fingerprint": "id-f73d75cef3ac01ed",
+            "label": "IBAN",
+            "length": 28,
+            "line": 10,
+            "masked": "•••• •••• ••••  •••• ••30 00",
+            "page": 2,
+            "revealed": null,
+            "severity": "high",
+            "validators_passed": [
+              "iban_mod97"
+            ]
+          },
+          {
+            "category": "organisation_name",
+            "column": 33,
+            "confidence": 0.9990424513816833,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-9dab42ef84747d4b",
+            "label": "Organisation name",
+            "length": 24,
+            "line": 12,
+            "masked": "•••••• •••••••••••• GmbH",
+            "page": 2,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 66,
+            "confidence": 0.9989587664604187,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-8695cf921a661ab1",
+            "label": "Organisation name",
+            "length": 20,
+            "line": 12,
+            "masked": "•••••••• ••••••ik AG",
+            "page": 2,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "person_name",
+            "column": 58,
+            "confidence": 0.9962947368621826,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-c169c200dacd503f",
+            "label": "Person name",
+            "length": 11,
+            "line": 13,
+            "masked": "•••• ••cker",
+            "page": 2,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 0,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "pattern",
+            "fingerprint": "id-9dab42ef84747d4b",
+            "label": "Organisation name",
+            "length": 24,
+            "line": 2,
+            "masked": "•••••• •••••••••••• GMBH",
+            "page": 3,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 7,
+            "confidence": 0.9986832141876221,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-8695cf921a661ab1",
+            "label": "Organisation name",
+            "length": 20,
+            "line": 4,
+            "masked": "•••••••• ••••••ik AG",
+            "page": 3,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "person_name",
+            "column": 55,
+            "confidence": 0.9970653057098389,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-4d768a73aa753020",
+            "label": "Person name",
+            "length": 14,
+            "line": 4,
+            "masked": "•••••• •••midt",
+            "page": 3,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "email_address",
+            "column": 0,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "pattern",
+            "fingerprint": "id-ed2bf1472baa8680",
+            "label": "Email address",
+            "length": 21,
+            "line": 5,
+            "masked": "•.•••••••@••••••el.de",
+            "page": 3,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
+            "category": "de_steuer_id",
+            "column": 34,
+            "confidence": 0.8,
+            "context_term": "steuer",
+            "evidence": "confirmed",
+            "fingerprint": "id-a401c54dd2abf781",
+            "label": "German tax identification number",
+            "length": 11,
+            "line": 5,
+            "masked": "•••••••1809",
+            "page": 3,
+            "revealed": null,
+            "severity": "high",
+            "validators_passed": [
+              "de_steuer_id"
+            ]
+          },
+          {
+            "category": "iban",
+            "column": 74,
+            "confidence": 1.0,
+            "context_term": null,
+            "evidence": "confirmed",
+            "fingerprint": "id-f73d75cef3ac01ed",
+            "label": "IBAN",
+            "length": 28,
+            "line": 10,
+            "masked": "•••• •••• ••••  •••• ••30 00",
+            "page": 3,
+            "revealed": null,
+            "severity": "high",
+            "validators_passed": [
+              "iban_mod97"
+            ]
+          },
+          {
+            "category": "organisation_name",
+            "column": 33,
+            "confidence": 0.9990435838699341,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-9dab42ef84747d4b",
+            "label": "Organisation name",
+            "length": 24,
+            "line": 12,
+            "masked": "•••••• •••••••••••• GmbH",
+            "page": 3,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "organisation_name",
+            "column": 66,
+            "confidence": 0.9989585280418396,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-8695cf921a661ab1",
+            "label": "Organisation name",
+            "length": 20,
+            "line": 12,
+            "masked": "•••••••• ••••••ik AG",
+            "page": 3,
+            "revealed": null,
+            "severity": "low",
+            "validators_passed": []
+          },
+          {
+            "category": "person_name",
+            "column": 58,
+            "confidence": 0.9962586760520935,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-c169c200dacd503f",
+            "label": "Person name",
+            "length": 11,
+            "line": 13,
+            "masked": "•••• ••cker",
+            "page": 3,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           }
-        ]
+        ],
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
+        "pages_scanned": 3,
+        "path": "/Users/duarte/Documents/Development/playground/documents/invoices/rechnungen-2026-de.pdf",
+        "reveal_blocked_categories": [],
+        "reveal_used": false,
+        "silent": [],
+        "unreadable_pages": [],
+        "unscanned_categories": []
       },
       "sha256": "87ae793dc92653908f5206d0ab5f947a7bb675702c480a7a58b7f1269343d04d",
       "timing": {
-        "analyse_seconds": 0.002,
-        "read_seconds": 0.034,
-        "scan_seconds": 0.025,
-        "seconds_per_page": 0.02,
-        "started_at": 1794765893.107,
-        "total_seconds": 0.061
+        "analyse_seconds": 0.003,
+        "read_seconds": 0.035,
+        "scan_seconds": 0.424,
+        "seconds_per_page": 0.154,
+        "started_at": 1794766285.469,
+        "total_seconds": 0.462
       },
       "verification": null,
       "visibility_checked": true,
@@ -7813,6 +8242,22 @@
       "sensitive": {
         "matches": [
           {
+            "category": "person_name",
+            "column": 6,
+            "confidence": 0.9990197420120239,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-4306da7466fe550b",
+            "label": "Person name",
+            "length": 13,
+            "line": 1,
+            "masked": "•••••• ••reau",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
+          },
+          {
             "category": "email_address",
             "column": 21,
             "confidence": 1.0,
@@ -7899,36 +8344,44 @@
             "validators_passed": [
               "uk_phone"
             ]
+          },
+          {
+            "category": "person_name",
+            "column": 0,
+            "confidence": 0.9978724718093872,
+            "context_term": null,
+            "evidence": "model",
+            "fingerprint": "id-4306da7466fe550b",
+            "label": "Person name",
+            "length": 13,
+            "line": 15,
+            "masked": "•••••• ••reau",
+            "page": 1,
+            "revealed": null,
+            "severity": "medium",
+            "validators_passed": []
           }
         ],
-        "models_used": {},
+        "models_used": {
+          "organisation_name": "token_classifier: Babelscape/wikineural-multilingual-ner",
+          "person_name": "token_classifier: Babelscape/wikineural-multilingual-ner"
+        },
         "pages_scanned": 1,
         "path": "/Users/duarte/Documents/Development/playground/documents/invoices/refund-request.eml",
         "reveal_blocked_categories": [],
         "reveal_used": false,
         "silent": [],
         "unreadable_pages": [],
-        "unscanned_categories": [
-          {
-            "category": "person_name",
-            "label": "Person name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          },
-          {
-            "category": "organisation_name",
-            "label": "Organisation name",
-            "reason": "names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets"
-          }
-        ]
+        "unscanned_categories": []
       },
       "sha256": "db5e9cf9d7d5e1fac37cae4bc116771319af163665410dc660b458efe5069c63",
       "timing": {
-        "analyse_seconds": 0.0,
+        "analyse_seconds": 0.001,
         "read_seconds": 0.001,
-        "scan_seconds": 0.002,
-        "seconds_per_page": 0.004,
-        "started_at": 1794765893.173,
-        "total_seconds": 0.004
+        "scan_seconds": 0.048,
+        "seconds_per_page": 0.05,
+        "started_at": 1794766285.875,
+        "total_seconds": 0.05
       },
       "verification": null,
       "visibility_checked": true,
@@ -8022,7 +8475,7 @@
           "mean_coverage_pct": 0.0,
           "reads_tables": true,
           "reordered": false,
-          "seconds": 0.001,
+          "seconds": 0.0011,
           "similarity": 1.0
         }
       ],
@@ -8558,12 +9011,12 @@
       },
       "sha256": "b9293ef1ccaacdd8e49c4282661652bbc81c564fe68b290c8c382d658c74e93f",
       "timing": {
-        "analyse_seconds": 0.015,
-        "read_seconds": 0.04,
+        "analyse_seconds": 0.016,
+        "read_seconds": 0.041,
         "scan_seconds": 0.001,
         "seconds_per_page": 0.019,
-        "started_at": 1794765893.178,
-        "total_seconds": 0.056
+        "started_at": 1794766285.926,
+        "total_seconds": 0.058
       },
       "verification": null,
       "visibility_checked": true,
@@ -8714,20 +9167,6 @@
       "area": "Pages that could not be read",
       "severity": "important",
       "statement": "3 pages carried no readable text because OCR was not requested (pass --ocr to read scanned pages). Those pages were not searched for sensitive information."
-    },
-    {
-      "affected": [
-        "company/annual-report-2025.pdf",
-        "company/candidate-cv.docx",
-        "company/employee-handbook.pdf",
-        "company/master-services-agreement.pdf",
-        "company/vendor-due-diligence.pdf",
-        "invoices/rechnungen-2026-de.pdf",
-        "invoices/refund-request.eml"
-      ],
-      "area": "Categories not scanned",
-      "severity": "important",
-      "statement": "Organisation name and Person name were not scanned for at all, because names need the ner extra and the spaCy model 'en_core_web_sm'. With pip: pip install \"complydoc[ner]\" && python -m spacy download en_core_web_sm. With uv: uv tool install --force \"complydoc[ner]\" --with https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl. Keep any extras you already use in the brackets. No conclusion about these categories can be drawn from this report."
     },
     {
       "affected": [
@@ -8979,17 +9418,17 @@
   "overall": {
     "bands": {
       "needs work": 1,
-      "ready": 6,
-      "workable": 1
+      "ready": 5,
+      "workable": 2
     },
     "by_document": {
-      "company/annual-report-2025.pdf": 96.5,
-      "company/candidate-cv.docx": 98.0,
-      "company/employee-handbook.pdf": 79.5,
-      "company/master-services-agreement.pdf": 79.5,
-      "company/vendor-due-diligence.pdf": 79.8,
-      "invoices/rechnungen-2026-de.pdf": 71.8,
-      "invoices/refund-request.eml": 91.0,
+      "company/annual-report-2025.pdf": 95.3,
+      "company/candidate-cv.docx": 96.8,
+      "company/employee-handbook.pdf": 75.5,
+      "company/master-services-agreement.pdf": 73.5,
+      "company/vendor-due-diligence.pdf": 77.5,
+      "invoices/rechnungen-2026-de.pdf": 67.8,
+      "invoices/refund-request.eml": 89.4,
       "invoices/supplier-invoices-scanned.pdf": 45.0
     },
     "factors": [
@@ -9010,13 +9449,13 @@
       {
         "key": "exposure",
         "name": "Exposure",
-        "score": 59.9,
+        "score": 49.6,
         "weight": 0.25,
         "why": "What these documents carry that should not leave, weighted by severity and by how good the evidence for each finding is."
       }
     ],
     "label": "ready",
-    "score": 80.1,
+    "score": 77.6,
     "scored_documents": 8,
     "total_documents": 8
   },
@@ -9107,20 +9546,20 @@
     "content_sent_to": [],
     "context": {
       "branch": "main",
-      "commit": "98b5ebeac0f1e57b9878f734ca46626155ee2c2a",
-      "dirty": true,
+      "commit": "d7b0f001e8e828b8cb620c074ad7c49b9a9e5387",
+      "dirty": false,
       "repository": "github.com/complydoc/playground",
       "url": null,
       "workflow": null
     },
     "documents_read_after_worker_failure": 0,
-    "duration_seconds": 3.132,
+    "duration_seconds": 6.347,
     "extracted_text_used": false,
     "extractor": "complydoc",
-    "finished_at": "2026-11-15T18:04:53+00:00",
+    "finished_at": "2026-11-15T18:11:26+00:00",
     "jobs": 3,
     "monthly_volume": null,
-    "ner_available": false,
+    "ner_available": true,
     "ocr_available": false,
     "ocr_compare_used": false,
     "ocr_requested": false,
@@ -9133,7 +9572,7 @@
     "sample_size": null,
     "sampled_from": null,
     "schema_version": 27,
-    "started_at": "2026-11-15T18:04:50+00:00",
+    "started_at": "2026-11-15T18:11:19+00:00",
     "target": "/Users/duarte/Documents/Development/playground/documents",
     "timeout_seconds": null,
     "tool_version": "0.7.12",
