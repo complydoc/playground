@@ -42,6 +42,8 @@ jobs:
           path: ~/.cache/huggingface
           key: huggingface-wikineural-multilingual-ner
       - run: make setup
+      - name: Record tested versions
+        run: uv run complydoc --version
       - name: Audit
         run: |
           uv run complydoc audit documents --no-ocr --no-extracted-text \
