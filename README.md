@@ -36,7 +36,7 @@ make ui
 
 `make start` runs `experiment.py`: four LangChain PDF loaders (`PyPDFLoader`,
 `PyMuPDF4LLMLoader`, `OpenDataLoaderPDFLoader` and `DoclingLoader`, set up in
-`loaders.py`) over the same files. Then five LangChain text splitters cut the text
+`experiment.py`) over the same files. Then five LangChain text splitters cut the text
 (`complydoc chunks --preset common`). `make ui` opens them in your browser:
 
 - **Documents**: the loaders side by side, and the files they read differently. Open one
